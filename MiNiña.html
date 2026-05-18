@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para mi amor ❤️</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+<style>
+body {
+font-family: 'Segoe UI', system-ui, sans-serif;
+}
+.hero-bg {
+background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1518199266791-5375a831a0b7?q=80&w=2070');
+background-size: cover;
+background-position: center;
+}
+.heart {
+animation: latir 1.2s infinite;
+}
+@keyframes latir {
+0%, 100% { transform: scale(1); }
+50% { transform: scale(1.3); }
+}
+
+.music-player {
+position: fixed;
+bottom: 20px;
+right: 20px;
+z-index: 50;
+}
+</style>
+</head>
+<body class="bg-black text-white min-h-screen">
+
+<!-- Hero -->
+<div class="hero-bg h-screen flex items-center justify-center text-center relative">
+<div class="absolute inset-0 bg-gradient-to-b from-transparent via-black/50 to-black"></div>
+<div class="relative z-10 px-6">
+<h1 class="text-6xl font-bold mb-4">Mi amor</h1>
+<p class="text-2xl mb-8">Cada día contigo es mi día favorito</p>
+<div class="text-6xl heart inline-block">❤️</div>
+</div>
+</div>
+
+<!-- Sección de fotos -->
+<div class="max-w-2xl mx-auto px-4 py-12">
+<h2 class="text-4xl font-bold text-center mb-10 text-pink-400">Un Mini Museo jsjsjs</h2>
+
+<div class="grid grid-cols-1 gap-8">
+<div class="rounded-3xl overflow-hidden shadow-2xl">
+<img src="https://i.imgur.com/Zk0QmEm.jpeg" class="w-full h-auto" alt="Hilo y costura">
+<div class="p-6 bg-zinc-900">
+<p class="text-lg italic">"No puedo coser tus heridas... pero puedo sostenerte el hilo mientras coses tú ❤️"</p>
+</div>
+</div>
+
+<div class="rounded-3xl overflow-hidden shadow-2xl">
+<img src="https://i.imgur.com/EypWZih.jpeg" class="w-full h-auto" alt="Gato escribiendo">
+<div class="p-6 bg-zinc-900">
+<p class="text-lg italic">"Yo cuando te habla cualquier otro individuo"</p>
+</div>
+</div>
+
+<div class="rounded-3xl overflow-hidden shadow-2xl">
+<img src="https://i.imgur.com/YjBG1yD.jpeg" class="w-full h-auto" alt="Perro en la ducha">
+<div class="p-6 bg-zinc-900">
+<p class="text-lg italic">"Ni bañándome se me quita lo que siento por vos"</p>
+</div>
+</div>
+
+<div class="rounded-3xl overflow-hidden shadow-2xl">
+<img src="https://i.imgur.com/qjDfDuF.jpeg" class="w-full h-auto" alt="Gatito tierno">
+<div class="p-6 bg-zinc-900">
+<p class="text-lg italic">"Esta carita es la que pongo cada vez que pienso en ti"</p>
+</div>
+</div>
+
+<div class="rounded-3xl overflow-hidden shadow-2xl">
+<img src="https://i.imgur.com/9YiM7VD.jpeg" class="w-full h-auto" alt="Perro durmiendo">
+<div class="p-6 bg-zinc-900">
+<p class="text-lg italic">"Cada noche sin vos es triste"</p>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Carta de amor -->
+<div class="max-w-xl mx-auto px-6 py-16 bg-gradient-to-br from-pink-950 to-purple-950 rounded-3xl mx-4 mb-12">
+<h2 class="text-3xl font-bold text-center mb-8">Mi Reina</h2>
+<p class="text-lg leading-relaxed text-zinc-200">
+Quiero que seas vos y nadie más que vos.<br><br>
+
+Cada vez que pienso en el futuro, te veo a ti. En las mañanas despertando juntos,
+en las noches viendo el cielo, en las risas, en los abrazos largos y en los silencios
+cómodos.<br><br>
+
+Me gustás completa: con tus virtudes, con tus pequeñas locuras, con esa forma
+tan única que tenés de ver la vida.<br><br>
+
+Sos mi paz, mi alegría y la persona con la que quiero compartir todos mis días.
+Te elijo hoy, mañana y siempre, porque nadie más me hace sentir lo que siento cuando estoy contigo.
+</p>
+<div class="mt-8 text-right text-pink-400 font-medium">
+— Dino Azul con Rayitos que come Lunas <3
+</div>
+</div>
+
+<!-- Botón final -->
+<div class="text-center pb-16">
+<button onclick="this.innerHTML='¡Te amo princesa! ❤️'; this.style.transform='scale(1.2)'"
+class="bg-pink-600 hover:bg-pink-500 transition-all text-white text-xl font-bold px-10 py-5 rounded-full shadow-xl active:scale-95">
+Toca si me amas también
+</button>
+</div>
+
+<!-- Reproductor de música -->
+<div class="music-player">
+<button id="musicBtn"
+class="bg-pink-600 hover:bg-pink-500 w-14 h-14 rounded-full flex items-center justify-center shadow-2xl transition-all active:scale-95">
+<i id="musicIcon" class="fas fa-pause text-2xl"></i>
+</button>
+</div>
+
+<audio id="loveSong" loop autoplay>
+<source src="https://files.catbox.moe/19km10.mp3" type="audio/mpeg">
+</audio>
+
+<footer class="text-center text-zinc-500 text-sm pb-8">
+I love you Bubu ❤️
+</footer>
+
+<script>
+const audio = document.getElementById('loveSong');
+const musicBtn = document.getElementById('musicBtn');
+const musicIcon = document.getElementById('musicIcon');
+
+let isPlaying = true;
+
+audio.play().catch(err => {
+console.log("Autoplay bloqueado:", err);
+musicIcon.classList.remove('fa-pause');
+musicIcon.classList.add('fa-play');
+isPlaying = false;
+});
+
+musicBtn.addEventListener('click', () => {
+if (isPlaying) {
+audio.pause();
+musicIcon.classList.remove('fa-pause');
+musicIcon.classList.add('fa-play');
+} else {
+audio.play();
+musicIcon.classList.remove('fa-play');
+musicIcon.classList.add('fa-pause');
+}
+isPlaying = !isPlaying;
+});
+</script>
+</body>
+</html>
